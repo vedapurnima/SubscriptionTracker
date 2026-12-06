@@ -27,7 +27,7 @@ class Settings:
     def from_environment(cls) -> 'Settings':
         return cls(
             cors_origins=[
-                origin.strip()
+                origin.strip().rstrip('/')
                 for origin in os.getenv(
                     'CORS_ORIGINS',
                     'http://localhost:5173,http://127.0.0.1:5173',
